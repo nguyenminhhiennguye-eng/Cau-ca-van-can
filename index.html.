@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Câu Cá Vạn Cân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    background: linear-gradient(180deg, #b8ecff 0%, #e7f9ff 52%, #a8dba0 100%);
+    color: #133852;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 12px;
+    min-height: 100vh;
+  }
+
+  header,
+  .card-panel,
+  .status-box,
+  .notice-box {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 4px 0 rgba(19, 56, 82, 0.09);
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+    color: #0f2f46;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: #567387;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .money-box {
+    background: #fff0b8;
+    border: 1px solid #f5d373;
+    border-radius: 14px;
+    padding: 8px 11px;
+    font-weight: 800;
+    font-size: 13px;
+    color: #5b3b00;
+    max-width: 56%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lake {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    margin: 12px 0;
+    border: 4px solid #ffffff;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #7ad8f5 0%, #7ad8f5 38%, #22a4cb 38%, #147fa6 100%);
+    box-shadow: 0 5px 0 rgba(19, 56, 82, 0.14);
+    transition: box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  .lake.secret-glow {
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.65), 0 5px 0 rgba(19, 56, 82, 0.14);
+  }
+
+  .lake.infinity-glow {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.85), 0 5px 0 rgba(19, 56, 82, 0.14);
+    filter: saturate(1.15);
+  }
+
+  .sun {
+    position: absolute;
+    right: 20px;
+    top: 14px;
+    font-size: 30px;
+  }
+
+  .tree {
+    position: absolute;
+    left: 24px;
+    top: 46px;
+    font-size: 48px;
+  }
+
+  .water {
+    position: absolute;
+    bottom: 0;
+    height: 142px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(20, 127, 166, 0.45) 0 15px,
+      rgba(72, 202, 228, 0.25) 16px 22px
+    );
+  }
+
+  .line {
+    position: absolute;
+    left: 52%;
+    top: 76px;
+    height: 105px;
+    border-left: 2px solid rgba(255, 255, 255, 0.92);
+    transform: rotate(12deg);
+    display: none;
+  }
+
+  .float-bob {
+    position: absolute;
+    left: 56%;
+    top: 174px;
+    font-size: 22px;
+    display: none;
+  }
+
+  .lake.fishing .line,
+  .lake.fishing .float-bob {
+    display: block;
+  }
+
+  .lake.fishing .float-bob {
+    animation: bob 0.75s infinite alternate ease-in-out;
+  }
+
+  @keyframes bob {
+    to {
+      transform: translateY(8px);
+    }
+  }
+
+  .lake-top-pill {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: rgba(15, 47, 70, 0.72);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    max-width: 72%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .plus-pill {
+    position: absolute;
+    right: 12px;
+    bottom: 38px;
+    background: linear-gradient(90deg, #f59e0b, #ec4899);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .plus-pill.active {
+    display: inline-block;
+  }
+
+  .lake-text {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    padding: 0 10px;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(12, 58, 79, 0.85);
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .status-box {
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .muted {
+    font-size: 12px;
+    color: #5f7686;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .stat-chip {
+    background: #f2f9fc;
+    border: 1px solid #d7ebf3;
+    border-radius: 12px;
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #16425b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .progress {
+    height: 10px;
+    background: #dcebf0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 9px;
+  }
+
+  .bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ffb23f, #ff7b00);
+    transition: width 0.08s linear;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 10px;
+    margin: 12px 0 10px;
+  }
+
+  .btn {
+    border: 0;
+    border-radius: 14px;
+    padding: 13px 10px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 4px 0 rgba(19, 56, 82, 0.18);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.04);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(19, 56, 82, 0.18);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-catch {
+    background: #16945d;
+    font-size: 15px;
+  }
+
+  .btn-auto-off {
+    background: #334155;
+    font-size: 14px;
+  }
+
+  .btn-auto-on {
+    background: #059669;
+    box-shadow: 0 4px 0 rgba(6, 95, 70, 0.35), 0 0 14px rgba(16, 185, 129, 0.45);
+    font-size: 14px;
+  }
+
+  .auto-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 0 rgba(19, 56, 82, 0.08);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .auto-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    color: #133852;
+  }
+
+  .auto-toggle-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: #16945d;
+    cursor: pointer;
+  }
+
+  .bag-meter {
+    background: #eef6fa;
+    color: #0f4c6b;
+    padding: 4px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .btn-shop {
+    background: #e9a02a;
+  }
+
+  .btn-sell {
+    background: #c96f35;
+  }
+
+  .btn-bag {
+    background: #637bc6;
+  }
+
+  .btn-dex {
+    background: #168eaa;
+  }
+
+  .btn-plus {
+    background: linear-gradient(90deg, #d97706, #db2777);
+  }
+
+  .btn-gift {
+    background: #7c3aed;
+  }
+
+  .notice-box {
+    margin-top: 11px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.45;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .notice-box.flash {
+    background: #fffbeb;
+    border: 1px solid #fbbf24;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    margin: 11px 0 6px;
+    color: #3d6678;
+    font-weight: 600;
+  }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 43, 61, 0.8);
+    z-index: 40;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 500px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: #fff9e9;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    position: sticky;
+    top: -14px;
+    background: #fff9e9;
+    padding: 6px 0 8px;
+    z-index: 2;
+    border-bottom: 1px solid #ebdcb8;
+  }
+
+  .sheet-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    color: #133852;
+  }
+
+  .btn-close {
+    background: #df5c5c;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #eadbb9;
+    border-radius: 14px;
+    padding: 10px;
+    margin: 8px 0;
+  }
+
+  .list-item.secret-card {
+    border: 2px solid #a855f7;
+    background: linear-gradient(135deg, #ffffff 0%, #f5e9ff 100%);
+  }
+
+  .list-item.infinity-card {
+    border: 2px solid #f59e0b;
+    background: linear-gradient(135deg, #fffdf5 0%, #fef0c7 100%);
+  }
+
+  .emoji-box {
+    font-size: 30px;
+    width: 42px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .item-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-info b {
+    display: block;
+    font-size: 13.5px;
+    color: #133852;
+  }
+
+  .item-price {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #9a5b00;
+  }
+
+  .btn-buy {
+    background: #209765;
+    padding: 9px 11px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .btn-equip {
+    background: #2563eb;
+    padding: 9px 11px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .btn-sell-one {
+    background: #c96f35;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+
+  .empty-box {
+    text-align: center;
+    padding: 26px 14px;
+    color: #5f7686;
+    font-size: 13px;
+  }
+
+  .jump-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .jump-btn {
+    background: #e8f3f8;
+    color: #133852;
+    border: 1px solid #c6dfea;
+    border-radius: 10px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-right: 4px;
+  }
+
+  .r-common { background: #e2e8f0; color: #334155; }
+  .r-rare { background: #dbeafe; color: #1d4ed8; }
+  .r-epic { background: #d1fae5; color: #047857; }
+  .r-mythic { background: #ffedd5; color: #c2410c; }
+  .r-secret { background: #f3e8ff; color: #7e22ce; }
+  .r-infinity { background: #fef3c7; color: #b45309; }
+
+  .gift-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .gift-input {
+    flex: 1;
+    min-width: 0;
+    border: 2px solid #d7c49e;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #133852;
+    background: #ffffff;
+  }
+
+  .plus-card {
+    background: #ffffff;
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 10px;
+  }
+
+  .plus-benefit {
+    font-size: 12.5px;
+    color: #1e3a4c;
+    margin: 6px 0;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1 class="brand-title">🎣 CÂU CÁ VẠN CÂN</h1>
+        <div class="brand-sub" id="rodBadge">🎋 Cần tre (Cấp 1/50)</div>
+      </div>
+      <div class="money-box" id="moneyWrap" title="Xu hiện tại">🪙 <span id="money">0</span></div>
+    </header>
+
+    <div class="lake" id="lake">
+      <div class="sun">☀️</div>
+      <div class="tree">🌴</div>
+      <div class="water"></div>
+      <div class="line"></div>
+      <div class="float-bob">🔴</div>
+      <div class="lake-top-pill" id="dexBonusPill">📖 0/50 loài • +0% Bonus</div>
+      <div class="plus-pill" id="headerPlusBadge">⭐ PLUS ACTIVE</div>
+      <div class="lake-text" id="lakeText">🌊 Hồ câu Vạn Cân • 50 Cần &amp; 50 Loài Cá 🌊</div>
+    </div>
+
+    <section class="status-box">
+      <div id="statusText">Nhấn BẮT ĐẦU CÂU hoặc bật AUTO CÂU!</div>
+      <div class="progress">
+        <div class="bar" id="bar"></div>
+      </div>
+      <div class="muted" id="timer">Cần tre • Chờ 13 giây</div>
+      <div class="stat-strip">
+        <div class="stat-chip" id="luckStat">🍀 Luck: +0%</div>
+        <div class="stat-chip" id="moneyStat">💰 Tiền: +0%</div>
+      </div>
+    </section>
+
+    <div class="action-row">
+      <button class="btn btn-catch" id="catchBtn">🎣 BẮT ĐẦU CÂU</button>
+      <button class="btn btn-auto-off" id="autoBtn">🤖 AUTO CÂU: TẮT</button>
+    </div>
+
+    <div class="auto-bar">
+      <label class="auto-toggle-label" for="autoSellChk">
+        <input type="checkbox" id="autoSellChk" checked>
+        <span>Tự bán khi đầy túi (5M con)</span>
+      </label>
+      <span class="bag-meter" id="bagCapText">Túi: 0 / 5M</span>
+    </div>
+
+    <div class="menu-grid">
+      <button class="btn btn-shop" id="shopBtn">🛒 CỬA HÀNG (50)</button>
+      <button class="btn btn-sell" id="sellBtn">💰 BÁN CÁ (0)</button>
+      <button class="btn btn-bag" id="bagBtn">🎒 TÚI CÁ</button>
+      <button class="btn btn-dex" id="dexBtn">📖 BỘ SƯU TẬP</button>
+      <button class="btn btn-plus" id="plusBtn">⭐ GÓI PLUS</button>
+      <button class="btn btn-gift" id="giftBtn">🎁 NHẬP MÃ</button>
+    </div>
+
+    <div class="notice-box" id="notice">
+      Mẹo: Mỗi con cá câu được &amp; mỗi loài mở khóa đều tăng <b>+100B% Luck &amp; Tiền</b>! (Trần tiền: <b>1000e+99999999999999</b> • Balo: <b>5M</b>)
+    </div>
+
+    <div class="footer-note">50 Cần Câu • 50 Loài Cá • +100B%/Cá • Trần 1000e+99999999999999 • Balo 5M • ⭐ Plus</div>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="modalTitle">Cửa hàng</h2>
+        <button class="btn btn-close" id="closeBtn">Đóng ✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // --- DOM & Persistence Keys ---
+    const $ = id => document.getElementById(id);
+    const SAVE_KEY = "cau_ca_van_can_v11_complete_5m";
+    const LEGACY_KEYS = [
+      "cau_ca_van_can_v10_sci_5m",
+      "cau_ca_van_can_v9_plus_100k",
+      "cau_ca_van_can_v8_100b_1t",
+      "cau_ca_van_can_v7_50x50",
+      "cau_ca_van_can_v6",
+      "cau_ca_van_can_v5",
+      "cau_ca_van_can_v4",
+      "cau_ca_van_can_v3",
+      "cau_ca_van_can_v2",
+      "cau_ca_van_can_v1"
+    ];
+
+    // --- Core BigInt Constants & Economy Caps ---
+    const ZERO_BI = 0n;
+    const ONE_BI = 1n;
+    const SCI_SCALE = 1000000000000n; // 1e12 fixed-point scaling for BigInt mantissa
+    const SCI_THRESHOLD_MIN_BI = 100000000000000n; // 100 Nghìn Tỷ (1e14)
+    const MAX_SCI_EXP = 99999999999999n;
+    const MAX_SCI_MANTISSA = 1000n;
+    const BAG_LIMIT = 5000000; // 5,000,000 (5M) fish capacity
+    const HUNDRED_BILLION_PCT_BI = 100000000000n; // +100B% per fish caught & per species unlocked
+    const PLUS_BONUS_PCT_BI = 500000000000n; // +500B% Luck & Money when Plus is active
+    const PLUS_COST_BI = 5000000000n; // 5 Tỉ xu to buy Plus with coins
+
+    function toSafeBigInt(val, fallback = ZERO_BI) {
+      try {
+        if (typeof val === "bigint") return val >= ZERO_BI ? val : fallback;
+        if (typeof val === "number") {
+          if (!Number.isFinite(val) || val <= 0) return fallback;
+          return BigInt(Math.floor(val));
+        }
+        if (typeof val === "string") {
+          const cleaned = val.trim().replace(/[^\d-]/g, "");
+          if (!cleaned || cleaned === "-") return fallback;
+          const parsed = BigInt(cleaned);
+          return parsed >= ZERO_BI ? parsed : fallback;
+        }
+        return fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    // Scientific value representation: { m: BigInt (mantissa * 1e12), e: BigInt (exponent) }
+    // Supports extreme exponents safely up to 1000e+99999999999999 without NaN/Infinity.
+    function normalizeSci(mBI, eBI) {
+      let m = toSafeBigInt(mBI, ZERO_BI);
+      let e = toSafeBigInt(eBI, ZERO_BI);
+
+      if (m === ZERO_BI) {
+        return { m: ZERO_BI, e: ZERO_BI };
+      }
+
+      while (m >= SCI_SCALE * 10n) {
+        m = m / 10n;
+        e += ONE_BI;
+      }
+
+      while (m > ZERO_BI && m < SCI_SCALE && e > ZERO_BI) {
+        m = m * 10n;
+        e -= ONE_BI;
+      }
+
+      if (e > MAX_SCI_EXP || (e === MAX_SCI_EXP && m > MAX_SCI_MANTISSA * SCI_SCALE)) {
+        return { m: MAX_SCI_MANTISSA * SCI_SCALE, e: MAX_SCI_EXP };
+      }
+
+      return { m, e };
+    }
+
+    const MAX_MONEY_SCI = normalizeSci(MAX_SCI_MANTISSA * SCI_SCALE, MAX_SCI_EXP);
+
+    function sciFromBigInt(biVal) {
+      const val = toSafeBigInt(biVal, ZERO_BI);
+      if (val === ZERO_BI) return { m: ZERO_BI, e: ZERO_BI };
+      const str = val.toString();
+      const exp10 = BigInt(str.length - 1);
+      const digits = str.slice(0, 13).padEnd(13, "0");
+      const mantissaScaled = BigInt(digits) * 100000n;
+      return normalizeSci(mantissaScaled, exp10);
+    }
+
+    function compareSci(a, b) {
+      const sa = normalizeSci(a.m, a.e);
+      const sb = normalizeSci(b.m, b.e);
+      if (sa.e !== sb.e) return sa.e > sb.e ? 1 : -1;
+      if (sa.m !== sb.m) return sa.m > sb.m ? 1 : -1;
+      return 0;
+    }
+
+    function clampMoneySci(sci) {
+      const norm = normalizeSci(sci.m, sci.e);
+      if (compareSci(norm, MAX_MONEY_SCI) >= 0) {
+        return { m: MAX_MONEY_SCI.m, e: MAX_MONEY_SCI.e };
+      }
+      return norm;
+    }
+
+    function addSci(a, b) {
+      const sa = normalizeSci(a.m, a.e);
+      const sb = normalizeSci(b.m, b.e);
+      if (sa.m === ZERO_BI) return sb;
+      if (sb.m === ZERO_BI) return sa;
+
+      let hi = sa;
+      let lo = sb;
+      if (compareSci(sa, sb) < 0) {
+        hi = sb;
+        lo = sa;
+      }
+
+      const diffExp = hi.e - lo.e;
+      if (diffExp > 15n) {
+        return normalizeSci(hi.m, hi.e);
+      }
+
+      const shiftDiv = 10n ** diffExp;
+      return normalizeSci(hi.m + lo.m / shiftDiv, hi.e);
+    }
+
+    function subSci(a, b) {
+      const sa = normalizeSci(a.m, a.e);
+      const sb = normalizeSci(b.m, b.e);
+      if (compareSci(sa, sb) <= 0) return { m: ZERO_BI, e: ZERO_BI };
+      const diffExp = sa.e - sb.e;
+      if (diffExp > 15n) return sa;
+      const shiftDiv = 10n ** diffExp;
+      return normalizeSci(sa.m - sb.m / shiftDiv, sa.e);
+    }
+
+    function mulSciByBigInt(sci, factorBI) {
+      const s = normalizeSci(sci.m, sci.e);
+      const f = toSafeBigInt(factorBI, ZERO_BI);
+      if (s.m === ZERO_BI || f === ZERO_BI) return { m: ZERO_BI, e: ZERO_BI };
+      const fStr = f.toString();
+      const fExp = BigInt(fStr.length - 1);
+      const fMant = BigInt(fStr.slice(0, 12).padEnd(12, "0"));
+      const nextMant = (s.m * fMant) / SCI_SCALE;
+      return normalizeSci(nextMant, s.e + fExp);
+    }
+
+    function serializeSci(sci) {
+      const norm = clampMoneySci(sci);
+      return norm.m.toString() + "|" + norm.e.toString();
+    }
+
+    function deserializeSci(rawVal, fallbackBI = ZERO_BI) {
+      try {
+        if (rawVal && typeof rawVal === "object" && rawVal.m !== undefined && rawVal.e !== undefined) {
+          return clampMoneySci(normalizeSci(toSafeBigInt(rawVal.m, ZERO_BI), toSafeBigInt(rawVal.e, ZERO_BI)));
+        }
+        if (typeof rawVal === "string" && rawVal.includes("|")) {
+          const parts = rawVal.split("|");
+          return clampMoneySci(normalizeSci(toSafeBigInt(parts[0], ZERO_BI), toSafeBigInt(parts[1], ZERO_BI)));
+        }
+        return clampMoneySci(sciFromBigInt(toSafeBigInt(rawVal, fallbackBI)));
+      } catch (err) {
+        return clampMoneySci(sciFromBigInt(fallbackBI));
+      }
+    }
+
+    // Formats values cleanly: below 100 Nghìn Tỷ uses readable VN units;
+    // from 100 Nghìn Tỷ to 999 Nghìn Tỷ and above uses scientific notation starting at 1e+1 up to 1000e+99999999999999.
+    function formatMoneyDisplay(sci) {
+      const norm = clampMoneySci(sci);
+      if (norm.m === ZERO_BI) return "0";
+      if (compareSci(norm, MAX_MONEY_SCI) >= 0) {
+        return "1000e+" + MAX_SCI_EXP.toString
